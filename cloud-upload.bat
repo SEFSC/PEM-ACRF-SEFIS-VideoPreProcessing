@@ -98,7 +98,6 @@ echo [+] Target File Extension:  %VIDEO_EXT% (Case-insensitive)
 echo [+] Log Output Directory:   %LOG_DIR%\
 echo [+] Archive Log File:       %LOG_FILE%
 echo [+] Bandwidth Limits:       Peak=%WORKDAY_BW% (Mon-Fri 07:00-17:00), Off-Peak=%OFF_HRS_BW%
-echo [+] Parallel Streams:       %TRANSFERS% transfers, %CHECKERS% checkers (%GCS_CHUNK_SIZE% chunks)
 echo.
 
 :: ============================================================================
@@ -315,7 +314,6 @@ echo.
 echo [+] Local Source:  %LOCAL_SOURCE%\ (%MATCHING_FILE_COUNT% matching files)
 echo [+] Remote Target: gcp_remote:%GCP_BUCKET_PATH%
 echo [+] File Filter:   *%VIDEO_EXT% (Case-insensitive, parent directory only)
-echo [+] Transfers:     %TRANSFERS% parallel streams (%GCS_CHUNK_SIZE% chunks)
 echo [+] Verification:  --checksum (Verifies size + MD5 hash; catches reprocessed files)
 echo [+] Logging To:    %LOG_FILE%
 echo [+] Initializing upload transaction...
@@ -345,7 +343,6 @@ set "BW_SCHEDULE=Mon-00:00,%OFF_HRS_BW% Mon-07:00,%WORKDAY_BW% Mon-17:00,%OFF_HR
     --gcs-bucket-policy-only ^
     --transfers %TRANSFERS% ^
     --checkers %CHECKERS% ^
-    --gcs-chunk-size %GCS_CHUNK_SIZE% ^
     --retries 3 ^
     --low-level-retries 10 ^
     --log-file "%LOG_FILE%" ^
